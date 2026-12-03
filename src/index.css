@@ -1,0 +1,64 @@
+@import '@fontsource-variable/figtree/wght.css';
+@import '@fontsource-variable/figtree/wght-italic.css';
+@import 'tailwindcss';
+
+/* Design tokens taken from the Figma file. */
+@theme {
+  /* The design uses Gilroy (commercial). Figtree is the closest free match by metrics. */
+  --font-sans: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand: #4e2fd2;
+  --color-brand-dark: #3d22b0;
+  --color-panel: #edf4ff;
+  --color-ink: #0b0d10;
+  --color-ink-soft: #1f1f1f;
+  --color-muted: #484848;
+  --color-slate: #6f7882;
+  --color-subtle: #a8b2bd;
+  --color-line: #ced6de;
+  --color-rule: #1f1f1f;
+  --color-sale: #d8392b;
+  --color-price: #575757;
+  --color-success: #0aa288;
+  --color-link: #0000ee;
+  --color-chip-border: #cccccc;
+  --color-chip-active: rgb(29 240 187 / 0.04);
+  --color-stepper: #f0f4f7;
+  --color-stepper-border: #e6ebf0;
+  --color-stepper-icon: #525963;
+  --color-stepper-disabled: #f1f1f2;
+
+  --animate-fade-in: fade-in 200ms ease-out;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    font-synthesis-weight: none;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+
+  dialog::backdrop {
+    background: rgb(11 13 16 / 0.45);
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
