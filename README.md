@@ -4,7 +4,7 @@ A React prototype of a multi-step security bundle builder. The left side is a 4-
 
 Built with React 19, TypeScript, Vite and Tailwind CSS v4. A tiny zero-dependency Node API serves the product catalog.
 
-![Desktop](docs/screenshots/app-1440.png)
+https://github.com/user-attachments/assets/3a706ad9-d10e-4556-80b2-563e4e240e57
 
 ## Quick start
 
