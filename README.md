@@ -4,6 +4,8 @@ A React prototype of a multi-step security bundle builder. The left side is a 4-
 
 Built with React 19, TypeScript, Vite and Tailwind CSS v4. A tiny zero-dependency Node API serves the product catalog.
 
+**Live demo: https://secure-bundle-builder-flame.vercel.app**
+
 https://github.com/user-attachments/assets/3a706ad9-d10e-4556-80b2-563e4e240e57
 
 ## Quick start
@@ -27,11 +29,15 @@ npm run dev
 | `npm run lint` / `typecheck`      | ESLint / TypeScript                                                           |
 | `npm run format` / `format:check` | Prettier (with the Tailwind class-sorting plugin)                             |
 
+**Deploying to Vercel:** import the repository and `vercel.json` handles the rest. Vercel doesn't run a long-running Node server, so `scripts/build-vercel.js` packages `dist/` as static files and bundles the same API handler (`server/app.js`) into a serverless function that answers `/api/*`.
+
 ## Project structure
 
 ```
 server/
-  index.js              GET /api/catalog (+ static dist/ with --serve-static), node:http only
+  app.js                Request handler: GET /api/catalog (+ static dist/ with serveStatic), node:http only
+  index.js              Runs the handler as a Node server (npm run dev / npm start)
+  vercel.js             Runs the same handler as a Vercel function (see scripts/build-vercel.js)
   data/catalog.json     The single source of truth: steps, products, variants, plans, prices, seed state
 src/
   types/catalog.ts      Catalog and configuration types
